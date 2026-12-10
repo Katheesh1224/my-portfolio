@@ -1,17 +1,21 @@
-import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import './styles/globals.css';
-import './App.css';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import SiteLayout from './components/SiteLayout';
+import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
+import ServicesPage from './pages/ServicesPage';
+import ExperiencePage from './pages/ExperiencePage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 
-function App() {
-  return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
-    </Router>
-  );
+export function AppRoutes() {
+  return <MotionConfig reducedMotion="user"><Routes><Route element={<SiteLayout />}>
+    <Route index element={<Home />} /><Route path="about" element={<AboutPage />} />
+    <Route path="services" element={<ServicesPage />} /><Route path="experience" element={<ExperiencePage />} />
+    <Route path="project" element={<ProjectsPage />} /><Route path="project/:slug" element={<ProjectDetailPage />} />
+    <Route path="contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} />
+  </Route></Routes></MotionConfig>;
 }
-
-export default App;
+export default function App() { return <BrowserRouter><AppRoutes /></BrowserRouter>; }

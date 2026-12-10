@@ -1,0 +1,16 @@
+import PageIntro from '../components/PageIntro';
+import { education, professionalDevelopment } from '../data/portfolio';
+import { media } from '../data/media';
+import SectionHeading from '../components/ui/SectionHeading';
+import Reveal from '../components/ui/Reveal';
+import ArrowLink from '../components/ui/ArrowLink';
+import { DevelopmentCard } from '../components/home/DevelopmentSection';
+import ProjectCTA from '../components/home/ProjectCTA';
+const milestones = [['2021', 'The foundations', 'Began studying Computer Science at the University of Jaffna.'], ['2023', 'Into practice', 'Joined Velxgen as a software engineering intern.'], ['2024', 'Building further', 'Progressed to Software Engineer at Velxgen.'], ['2026', 'A new chapter', 'Founded TicketyBoo and graduated in Computer Science.']];
+export default function AboutPage() {
+  return <><PageIntro title="About me" description="Full stack engineer. Product founder. A curious mind with a passion for turning complex workflows into thoughtful digital experiences." />
+    <section className="rx-container rx-about-story"><Reveal className="rx-about-photo"><img src={media.portrait.src} alt={media.portrait.alt} width="900" height="1185" /></Reveal><Reveal className="rx-about-story-copy"><p className="rx-section-label">Hello, I’m Gobikatheesh.</p><h2>I build the interface.<br /><em>And what’s behind it.</em></h2><p>I’m a full stack software engineer based in Kalmunai, Sri Lanka, with over three years of experience developing web applications and the systems that support them.</p><p>My work connects responsive React interfaces with APIs, microservices and relational data. I’ve worked on university administration with MyUOJ, retail operations with VELX-POS, and founded TicketyBoo, an online cinema ticket booking platform.</p><p>I enjoy following an idea through its whole lifecycle: understanding the workflow, making architectural decisions, writing code, deploying and improving it.</p><ArrowLink to="/experience">Explore my experience</ArrowLink></Reveal></section>
+    <section className="rx-section rx-light"><div className="rx-container"><SectionHeading label="The journey">Learning by doing.<br /><em>Growing by building.</em></SectionHeading><div className="rx-milestones">{milestones.map(([year,title,copy], index) => <Reveal key={year} delay={index * .07}><article><span>{year}</span><h3>{title}</h3><p>{copy}</p></article></Reveal>)}</div><section className="rx-education" aria-labelledby="rx-education-title"><div><p className="rx-section-label" id="rx-education-title">Education</p><h2>{education.degree}</h2></div><div><p>{education.institution}</p><p>Study period: {education.studyPeriod}</p><p>Graduated: {education.graduation}</p></div></section></div></section>
+    <section className="rx-section rx-container" id="development"><SectionHeading label="Professional development">Curiosity beyond<br /><em>the code.</em></SectionHeading><p className="rx-development-intro">Summer schools, workshops and research exposure in computer science, AI and machine learning. A commitment to learning alongside hands-on engineering work.</p><div className="rx-all-development">{professionalDevelopment.map((item,index) => <Reveal key={item.id} delay={(index % 3) * .06}><DevelopmentCard item={item} index={index} /></Reveal>)}</div></section><ProjectCTA />
+  </>;
+}
