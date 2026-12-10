@@ -1,0 +1,4 @@
+@font-face{font-family:Boldonse;src:url('../assets/rexton/fonts/boldonse.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('../assets/rexton/fonts/inter-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('../assets/rexton/fonts/inter-semibold.ttf') format('truetype');font-style:normal;font-weight:500 800;font-display:swap}
+:root{--rx-bg:#01091a;--rx-accent:#ee0621;--rx-text:#faf7f7;--rx-muted:#a5a9b2;--rx-light:#efefef;--rx-surface:#101828;--rx-nav:#1a1d24;--rx-line:rgba(255,255,255,.17);--rx-dark-line:#d2d2d2;--rx-display:Boldonse,Impact,sans-serif;--rx-body:Inter,Arial,sans-serif;--rx-gutter:clamp(20px,3.5vw,64px);--rx-section:clamp(64px,8.34vw,120px);--rx-radius:8px;--rx-ease:cubic-bezier(.22,1,.36,1)}

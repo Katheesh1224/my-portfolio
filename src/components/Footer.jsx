@@ -1,31 +1,9 @@
-import { TbBrandGithub } from "react-icons/tb";
-import { SlSocialLinkedin, SlSocialFacebook, SlSocialInstagram } from "react-icons/sl";
-
-const Footer = () => {
-  return (
-    <div className="hidden mdl:inline-flex xl:hidden items-center justify-center w-full py-6 gap-4">
-      <a href="https://github.com/Katheesh1224" target="_blank" rel="noopener noreferrer">
-        <span className="w-10 h-10 text-xl bg-bodyColor border-[1px] border-zinc-700 hover:border-textGreen text-zinc-200 rounded-full inline-flex items-center justify-center hover:text-textGreen cursor-pointer hover:-translate-y-2 transition-all duration-300">
-          <TbBrandGithub />
-        </span>
-      </a>
-      <a href="https://www.linkedin.com/in/gobikatheesh-karunakaran-065138299/" target="_blank" rel="noopener noreferrer">
-        <span className="w-10 h-10 text-xl bg-bodyColor border-[1px] border-zinc-700 hover:border-textGreen text-zinc-200 rounded-full inline-flex items-center justify-center hover:text-textGreen cursor-pointer hover:-translate-y-2 transition-all duration-300">
-          <SlSocialLinkedin />
-        </span>
-      </a>
-      <a href="https://www.facebook.com/gobikatheesh.karunakaran/" target="_blank" rel="noopener noreferrer">
-        <span className="w-10 h-10 text-xl bg-bodyColor border-[1px] border-zinc-700 hover:border-textGreen text-zinc-200 rounded-full inline-flex items-center justify-center hover:text-textGreen cursor-pointer hover:-translate-y-2 transition-all duration-300">
-          <SlSocialFacebook />
-        </span>
-      </a>
-      <a href="https://www.instagram.com/gobikatheeshk?igsh=ZGUzMzM3NWJiOQ== " target="_blank" rel="noopener noreferrer">
-        <span className="w-10 h-10 text-xl bg-bodyColor border-[1px] border-zinc-700 hover:border-textGreen text-zinc-200 rounded-full inline-flex items-center justify-center hover:text-textGreen cursor-pointer hover:-translate-y-2 transition-all duration-300">
-          <SlSocialInstagram />
-        </span>
-      </a>
-    </div>
-  );
-};
-
-export default Footer;
+import { Link } from 'react-router-dom';
+import { profile } from '../data/portfolio';
+export default function Footer() {
+  return <footer className="rx-footer rx-container"><div className="rx-footer-main">
+    <div><Link className="rx-footer-brand" to="/">GOBIKATHEESH</Link><p>{profile.title}<br />Thoughtful interfaces. Dependable systems.</p></div>
+    <div><h2>Start a conversation</h2><a className="rx-footer-email" href={`mailto:${profile.email}`}>{profile.email}</a><p>{profile.location}</p></div>
+    <div><h2>Find me online</h2><a href={profile.githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a><a href={profile.resumeUrl} target="_blank" rel="noreferrer">Download CV</a></div>
+  </div><div className="rx-footer-bottom"><p>© {new Date().getFullYear()} {profile.name}</p><nav aria-label="Footer navigation"><Link to="/about">About</Link><Link to="/project">Projects</Link><Link to="/experience">Experience</Link><Link to="/contact">Contact</Link></nav><a href="#main-content">Back to top ↑</a></div></footer>;
+}

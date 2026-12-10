@@ -1,13 +1,8 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+@import './styles/tokens.css';
+@import './styles/rexton.css';
+@import './styles/sections.css';
+@import './styles/career.css';
+@import './styles/projects.css';
+@import './styles/contact.css';
+@import './styles/motion.css';
+*{box-sizing:border-box}html{position:relative;scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--rx-bg);color:var(--rx-text);font:400 1rem/1.75 var(--rx-body);-webkit-font-smoothing:antialiased}body,button,input,textarea{font-family:var(--rx-body)}button,input,textarea{font-size:1rem}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{color:inherit;cursor:pointer}button:disabled{cursor:wait}button{border:0}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-weight:400}img,svg{display:block}img{max-width:100%;height:auto}ul{padding:0;margin:0;list-style:none}button,input,textarea{font:inherit}button{background:none}a,button,input,textarea{touch-action:manipulation}::selection{background:var(--rx-accent);color:white}:focus-visible{outline:2px solid #ff4a61;outline-offset:6px}main:focus{outline:0}button:focus:not(:focus-visible){outline:0}p{overflow-wrap:break-word}img{color:var(--rx-muted)}
