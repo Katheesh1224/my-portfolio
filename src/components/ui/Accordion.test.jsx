@@ -15,3 +15,23 @@ test('keyboard activation expands the right panel and closes the previous one', 
   expect(second).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByText('API details')).toBeVisible();
 });
+
+test.each([[-52, 24, true], [120, 196, false]])('a switch at top %i corrects only a clipped heading', async (top, bottom, clipped) => {
+  const user = userEvent.setup();
+  render(<Accordion items={items} idPrefix="expertise" />);
+  await user.click(screen.getByRole('button', { name: 'Frontend' }));
+  HTMLElement.prototype.scrollIntoView.mockClear();
+  const second = screen.getByRole('button', { name: 'Backend' });
+  const bounds = jest.spyOn(second, 'getBoundingClientRect').mockReturnValue({ top, bottom });
+  try {
+    second.focus();
+    await user.keyboard('{Enter}');
+    expect(second).toHaveFocus();
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    expect(screen.getByText('API details')).toBeVisible();
+    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledTimes(clipped ? 1 : 0);
+    if (clipped) expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+  } finally {
+    bounds.mockRestore();
+  }
+});
