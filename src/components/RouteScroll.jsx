@@ -10,7 +10,7 @@ export default function RouteScroll() {
         let id;
         try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
         const element = document.getElementById(id);
-        if (element) element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+        if (element) element.scrollIntoView({ behavior: 'instant', block: 'start' });
         else if (++attempts < 20) frame = requestAnimationFrame(findTarget);
       };
       frame = requestAnimationFrame(findTarget);
